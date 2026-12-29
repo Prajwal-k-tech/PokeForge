@@ -42,7 +42,7 @@ The recorded offline test command is:
 PYTHONPATH=. python -m pytest -q tests
 ```
 
-On 29 December 2026, this public revision's offline suite passed 61 tests using pytest 9.2.0. Earlier status reports record their own historical test counts. These tests cover selected integration slices; they do not establish complete simulator compatibility or competitive strength.
+On 29 December 2026, the offline suite passed 62 tests using pytest 9.2.0. Earlier status reports record their own historical test counts. These tests cover selected integration slices; they do not establish complete simulator compatibility or competitive strength.
 
 ## Scope and licensing
 
