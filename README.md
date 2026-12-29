@@ -9,13 +9,15 @@ PokeForge is an undergraduate project on building and evaluating agents for Pok√
 | Work | Result | What it establishes |
 | --- | --- | --- |
 | Baseline reproduction | Pinned FoulPlay and Metamon revisions each completed a legal local Gen 9 OU battle in isolated environments. | The local install, simulator and agent harnesses can complete a game. |
-| Paired baseline pilot | Ten selected games across five team pairings: FoulPlay won 9, Metamon Minikazam won 1. | An exploratory result with too few games and uncontrolled host/resource conditions for an Elo or strength claim. |
+| Paired baseline pilot | [Ten selected games](results/m1_pilot_aggregate.json) across five team pairings: FoulPlay won 9, Metamon Minikazam won 1; one invalid Metamon selection triggered upstream fallback. | An exploratory result with too few games and uncontrolled host/resource conditions for an Elo or strength claim. |
 | Integration checks | Targeted offline fixtures cover action mapping, request parsing, selected state projections, and direct-damage cases. | Specific checked slices only; not full Showdown conformance or an end-to-end competitive agent. |
 | Educational neural prototype | Small heuristic-labeled MLP and transformer experiments are retained as v0. | A learning artifact and evaluation case study, not expert play or a validated policy. |
 
 The v0 training tensors and model checkpoints are not distributed. Its historical accuracy and ten-game results therefore cannot be reproduced from this repository; they are not used as evidence for the current research direction.
 
 The exact revisions, commands, caveats, and run records are documented in [`docs/status/`](docs/status/) and [`docs/research/`](docs/research/). Small samples and offline fixtures are labeled at their source so they are not mistaken for competitive results.
+
+The pilot aggregate can be regenerated with `python scripts/export_pilot_aggregate.py PATH_TO_LOCAL_SUMMARY OUTPUT.json`. The script verifies the summary hash and refuses to overwrite the output. The source summary and raw logs are not included in this repository.
 
 ## Research direction
 
