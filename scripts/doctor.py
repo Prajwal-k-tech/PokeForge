@@ -30,8 +30,9 @@ def main() -> int:
     else:
         print(f"Smoke team: MISSING at {team}; supply a licensed team and validate gen9ou legality")
         missing = True
-    print("Agent environments, inference data and checkpoint hashes require separate verification; see docs/status/M0_BASELINE_REPRODUCTION.md.")
-    return int(missing)
+    print("NOT READY: agent environments, inference data and checkpoint hashes have not been checked. See docs/status/M0_BASELINE_REPRODUCTION.md.")
+    # Never report readiness while the checks required to run agents are absent.
+    return 1
 
 
 if __name__ == "__main__":
