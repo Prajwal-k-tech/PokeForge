@@ -11,6 +11,7 @@ Run this script with the isolated Metamon interpreter:
 from __future__ import annotations
 
 import json
+import hashlib
 import os
 import socket
 import subprocess
@@ -23,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 METAMON_REVISION = "0a00a759c9a4382a2877088d828302ec294a05a5"
 CHECKPOINT_REVISION = "ac8e88e7da8dc2a2b85176d88f81fd8854b1445b"
 CHECKPOINT_FILE = "minikazam/ckpts/policy_weights/policy_epoch_40.pt"
+CHECKPOINT_SHA256 = "dda9cf7752d68343992987319a96db0a4c87f011ae6fedbb0521e46f0385cc88"
 
 
 def require_local_server() -> None:
@@ -66,6 +68,12 @@ def main() -> None:
         revision=CHECKPOINT_REVISION,
         cache_dir=cache / "pretrained_models",
     )
+    digest = hashlib.sha256()
+    with open(checkpoint_path, "rb") as checkpoint_file:
+        for chunk in iter(lambda: checkpoint_file.read(1024 * 1024), b""):
+            digest.update(chunk)
+    if digest.hexdigest() != CHECKPOINT_SHA256:
+        raise SystemExit("Metamon checkpoint SHA-256 mismatch; refuse to load")
 
     # Upstream 1.6.0 defines this class but omits the import in wrappers.py.
     wrappers.PokeAgentPlayer = PokeAgentPlayer
