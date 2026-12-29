@@ -17,3 +17,7 @@ jobs:
       - run: python -m pytest -q tests
         env:
           PYTHONPATH: .
+      - name: Verify generated showcase
+        run: |
+          python scripts/build_showcase.py
+          git diff --exit-code -- site/index.html
