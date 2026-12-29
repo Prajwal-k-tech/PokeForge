@@ -17,8 +17,18 @@ def main() -> int:
     for name, url, revision in SOURCES:
         dest = base / name
         if dest.exists():
-            print(f"Refusing to overwrite {dest}; move it aside or verify it manually.", file=sys.stderr)
-            return 1
+            try:
+                head = subprocess.check_output(["git", "-C", str(dest), "rev-parse", "HEAD"], text=True, stderr=subprocess.DEVNULL).strip()
+                dirty = subprocess.check_output(["git", "-C", str(dest), "status", "--porcelain"], text=True)
+                origin = subprocess.check_output(["git", "-C", str(dest), "remote", "get-url", "origin"], text=True).strip()
+            except (OSError, subprocess.CalledProcessError):
+                print(f"Cannot verify {dest}; inspect it before retrying.", file=sys.stderr)
+                return 1
+            if head != revision or dirty or origin != url:
+                print(f"Refusing to modify {dest}: revision, origin or working tree differs.", file=sys.stderr)
+                return 1
+            print(f"Verified existing {name} at {head}")
+            continue
         print(f"Fetching {name} at {revision}", flush=True)
         subprocess.run(["git", "clone", "--no-checkout", url, str(dest)], check=True)
         subprocess.run(["git", "-C", str(dest), "checkout", "--detach", revision], check=True)

@@ -14,7 +14,7 @@ def main() -> int:
         location = shutil.which(name)
         print(f"{name}: {location or 'MISSING; install and add to PATH'}")
         missing |= location is None
-    checkout = ROOT / "pokemon-showdown"
+    checkout = ROOT / ".external/showdown"
     try:
         head = subprocess.check_output(
             ["git", "-C", str(checkout), "rev-parse", "HEAD"],
