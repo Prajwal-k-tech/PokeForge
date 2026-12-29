@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "classification": "exploratory",
+  "source_summary_sha256": "06a3ba044988a8ce025d8a3c0e15f980da62623b5394ef7d7bd69b9925509526",
+  "games": 10,
+  "foulplay_wins": 9,
+  "metamon_wins": 1,
+  "metamon_invalid_selections": 1,
+  "foulplay_wilson_95": [
+    0.59585,
+    0.982124
+  ],
+  "interval_caveat": "Descriptive binomial interval; games are paired and observations are not established independent.",
+  "limitations": [
+    "Two segments with overlapping host/server use during continuation; timing not isolated.",
+    "One Metamon invalid selection triggered upstream random legal fallback.",
+    "Ten games across five team pairings; not a ranking or strength claim.",
+    "Not preregistered as a confirmatory comparison."
+  ]
+}
