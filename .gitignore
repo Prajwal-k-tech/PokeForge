@@ -13,6 +13,7 @@ ENV/
 
 # Reproducible third-party baselines live outside the PokeForge source tree.
 .artifacts/
+.external/
 
 # PyTorch Checkpoints & Large Data Tensors
 checkpoints/
