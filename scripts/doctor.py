@@ -3,9 +3,9 @@ from pathlib import Path
 import hashlib
 import shutil
 import subprocess
+from bootstrap_sources import SOURCES
 
 ROOT = Path(__file__).resolve().parents[1]
-SHOWDOWN_REV = "a5df8274e85b0889bf2a9b3422a08b39732374fc"
 
 
 def main() -> int:
@@ -14,16 +14,17 @@ def main() -> int:
         location = shutil.which(name)
         print(f"{name}: {location or 'MISSING; install and add to PATH'}")
         missing |= location is None
-    checkout = ROOT / ".external/showdown"
-    try:
-        head = subprocess.check_output(
-            ["git", "-C", str(checkout), "rev-parse", "HEAD"],
-            text=True, stderr=subprocess.DEVNULL,
-        ).strip()
-    except (OSError, subprocess.CalledProcessError):
-        head = None
-    print(f"Showdown: {head or 'MISSING'} (required {SHOWDOWN_REV})")
-    missing |= head != SHOWDOWN_REV
+    for name, _url, expected in SOURCES:
+        checkout = ROOT / ".external" / name
+        try:
+            head = subprocess.check_output(
+                ["git", "-C", str(checkout), "rev-parse", "HEAD"],
+                text=True, stderr=subprocess.DEVNULL,
+            ).strip()
+        except (OSError, subprocess.CalledProcessError):
+            head = None
+        print(f"{name}: {head or 'MISSING'} (required {expected})")
+        missing |= head != expected
     team = ROOT / "data/teams/smoke/pokeforge_smoke.gen9ou_team"
     if team.is_file():
         print(f"Smoke team SHA-256: {hashlib.sha256(team.read_bytes()).hexdigest()}; validate legality and provenance before use")
