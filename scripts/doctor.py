@@ -4,6 +4,7 @@ import hashlib
 import shutil
 import subprocess
 from bootstrap_sources import SOURCES
+from reproduce_foulplay_baseline import LOCKED_DATA
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -31,7 +32,18 @@ def main() -> int:
     else:
         print(f"Smoke team: MISSING at {team}; supply a licensed team and validate gen9ou legality")
         missing = True
-    print("NOT READY: agent environments, inference data and checkpoint hashes have not been checked. See docs/status/M0_BASELINE_REPRODUCTION.md.")
+    data_dir = ROOT / ".artifacts/foulplay-data/gen9ou"
+    for name, expected in LOCKED_DATA.items():
+        path = data_dir / name
+        if not path.is_file():
+            print(f"FoulPlay data {name}: MISSING at {path}")
+            missing = True
+            continue
+        with path.open("rb") as source:
+            actual = hashlib.file_digest(source, "sha256").hexdigest()
+        print(f"FoulPlay data {name}: {'MATCH' if actual == expected else 'HASH MISMATCH'}")
+        missing |= actual != expected
+    print("NOT READY: agent environments and Metamon checkpoint have not been checked. See docs/status/M0_BASELINE_REPRODUCTION.md.")
     # Never report readiness while the checks required to run agents are absent.
     return 1
 
